@@ -1,0 +1,11 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "studio-site",
+  "description": "What the Studio pages may ask the app for: notices only.",
+  "windows": ["main"],
+  "remote": { "urls": ["https://liftingupmedia.com/*", "https://www.liftingupmedia.com/*"] },
+  "permissions": [
+    "core:default",
+    "notification:default"
+  ]
+}

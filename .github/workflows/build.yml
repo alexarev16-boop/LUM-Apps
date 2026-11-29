@@ -1,0 +1,67 @@
+name: Build the Studio apps
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            name: mac
+            args: --target universal-apple-darwin
+          - os: windows-latest
+            name: windows
+            args: ""
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.name == 'mac' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+      - run: npm ci
+      - run: npx tauri build ${{ matrix.args }}
+      - name: Name the installer
+        shell: bash
+        run: |
+          mkdir -p out
+          if [ "${{ matrix.name }}" = "mac" ]; then
+            cp src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg out/Studio-mac.dmg
+          else
+            cp src-tauri/target/release/bundle/nsis/*-setup.exe out/Studio-windows-setup.exe
+          fi
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: out/*
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: Studio ${{ github.run_number }}
+          body: Studio for Mac and Windows. Download it from Studio → Apps on liftingupmedia.com.
+          make_latest: true
+          files: out/*
