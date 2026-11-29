@@ -13,6 +13,13 @@ use tauri_plugin_opener::OpenerExt;
 
 const SITE: &str = "https://liftingupmedia.com";
 const HOSTS: [&str; 2] = ["liftingupmedia.com", "www.liftingupmedia.com"];
+// The GitHub build this app came from; Studio compares it with the latest one to offer updates.
+const BUILD: Option<&str> = option_env!("GITHUB_RUN_NUMBER");
+
+fn boot_js() -> String {
+    let n: u32 = BUILD.and_then(|b| b.parse().ok()).unwrap_or(0);
+    format!("window.__LUM_APP_BUILD={n};try{{document.documentElement.classList.add('lum-desktop')}}catch(e){{}};{NOTICES_JS}")
+}
 
 // Runs on every Studio page inside the app: checks the notification center once a minute
 // (even when the window is hidden) and shows new notes as native notices.
@@ -85,7 +92,7 @@ pub fn run() {
                 .title("Studio")
                 .inner_size(1360.0, 880.0)
                 .min_inner_size(400.0, 560.0)
-                .initialization_script(NOTICES_JS)
+                .initialization_script(boot_js())
                 .on_navigation(move |url| {
                     // Studio stays in the app; every other site opens in the normal browser.
                     if on_site(url) || url.scheme() == "tauri" || url.scheme() == "about" {
