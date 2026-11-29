@@ -1,11 +1,26 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "studio-site",
-  "description": "What the Studio pages may ask the app for: notices only.",
-  "windows": ["main"],
-  "remote": { "urls": ["https://liftingupmedia.com/*", "https://www.liftingupmedia.com/*"] },
+  "description": "What the Studio pages may ask the app for: notices and Touch ID sign-in.",
+  "windows": [
+    "main"
+  ],
+  "remote": {
+    "urls": [
+      "https://liftingupmedia.com/*",
+      "https://www.liftingupmedia.com/*"
+    ]
+  },
   "permissions": [
     "core:default",
-    "notification:default"
+    "notification:default",
+    "allow-bio-available",
+    "allow-bio-accounts",
+    "allow-bio-stage",
+    "allow-bio-pending",
+    "allow-bio-discard",
+    "allow-bio-commit",
+    "allow-bio-unlock",
+    "allow-bio-forget"
   ]
 }

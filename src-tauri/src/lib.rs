@@ -2,6 +2,8 @@
 // a keyboard shortcut for MAVIS and native notices from Studio's notification center.
 // Nothing about the account lives here: signing in happens on the site, as in a browser.
 
+mod bio;
+
 use tauri::{
     menu::{Menu, MenuItem, PredefinedMenuItem},
     tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent},
@@ -70,6 +72,8 @@ pub fn run() {
     let mavis_key = Shortcut::new(Some(cmd | Modifiers::SHIFT), Code::KeyM);
 
     tauri::Builder::default()
+        .manage(bio::Staged(std::sync::Mutex::new(None)))
+        .invoke_handler(tauri::generate_handler![bio::bio_available, bio::bio_accounts, bio::bio_stage, bio::bio_pending, bio::bio_discard, bio::bio_commit, bio::bio_unlock, bio::bio_forget])
         .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| show(app, None)))
         .plugin(tauri_plugin_window_state::Builder::default().build())
         .plugin(tauri_plugin_notification::init())

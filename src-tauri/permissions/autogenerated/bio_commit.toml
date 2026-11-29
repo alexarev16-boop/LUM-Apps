@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-bio-commit"
+description = "Enables the bio_commit command without any pre-configured scope."
+commands.allow = ["bio_commit"]
+
+[[permission]]
+identifier = "deny-bio-commit"
+description = "Denies the bio_commit command without any pre-configured scope."
+commands.deny = ["bio_commit"]

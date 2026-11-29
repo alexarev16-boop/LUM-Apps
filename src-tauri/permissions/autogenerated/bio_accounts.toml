@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-bio-accounts"
+description = "Enables the bio_accounts command without any pre-configured scope."
+commands.allow = ["bio_accounts"]
+
+[[permission]]
+identifier = "deny-bio-accounts"
+description = "Denies the bio_accounts command without any pre-configured scope."
+commands.deny = ["bio_accounts"]

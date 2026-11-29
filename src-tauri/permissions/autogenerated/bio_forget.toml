@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-bio-forget"
+description = "Enables the bio_forget command without any pre-configured scope."
+commands.allow = ["bio_forget"]
+
+[[permission]]
+identifier = "deny-bio-forget"
+description = "Denies the bio_forget command without any pre-configured scope."
+commands.deny = ["bio_forget"]

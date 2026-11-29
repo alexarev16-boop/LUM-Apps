@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-bio-pending"
+description = "Enables the bio_pending command without any pre-configured scope."
+commands.allow = ["bio_pending"]
+
+[[permission]]
+identifier = "deny-bio-pending"
+description = "Denies the bio_pending command without any pre-configured scope."
+commands.deny = ["bio_pending"]

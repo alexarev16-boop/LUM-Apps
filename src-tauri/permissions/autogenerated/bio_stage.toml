@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-bio-stage"
+description = "Enables the bio_stage command without any pre-configured scope."
+commands.allow = ["bio_stage"]
+
+[[permission]]
+identifier = "deny-bio-stage"
+description = "Denies the bio_stage command without any pre-configured scope."
+commands.deny = ["bio_stage"]
