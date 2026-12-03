@@ -92,6 +92,7 @@ pub fn run() {
             let start: tauri::Url = format!("{SITE}/studio/?source=desktop").parse().unwrap();
 
             let opener = handle.clone();
+            let dl = handle.clone();
             WebviewWindowBuilder::new(app, "main", WebviewUrl::External(start))
                 .title("Studio")
                 .inner_size(1360.0, 880.0)
@@ -104,6 +105,31 @@ pub fn run() {
                     }
                     let _ = opener.opener().open_url(url.as_str(), None::<&str>);
                     false
+                })
+                .on_download(move |_w, ev| {
+                    // Files (PDFs, CSVs, backups) go to the Downloads folder and are shown in Finder / Explorer when done.
+                    match ev {
+                        tauri::webview::DownloadEvent::Requested { url, destination } => {
+                            if let Ok(dir) = dl.path().download_dir() {
+                                let name = destination
+                                    .file_name()
+                                    .map(|n| n.to_string_lossy().to_string())
+                                    .filter(|n| !n.is_empty())
+                                    .or_else(|| url.path_segments().and_then(|mut s| s.next_back().map(|x| x.to_string())).filter(|n| !n.is_empty()))
+                                    .unwrap_or_else(|| "download".to_string());
+                                *destination = dir.join(name);
+                            }
+                        }
+                        tauri::webview::DownloadEvent::Finished { path, success, .. } => {
+                            if success {
+                                if let Some(p) = path {
+                                    let _ = dl.opener().reveal_item_in_dir(p);
+                                }
+                            }
+                        }
+                        _ => {}
+                    }
+                    true
                 })
                 .on_page_load(|w, p| {
                     if p.event() == PageLoadEvent::Finished {

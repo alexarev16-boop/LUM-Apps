@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "studio-site",
-  "description": "What the Studio pages may ask the app for: notices and Touch ID sign-in.",
+  "description": "What the Studio pages may ask the app for: notices, Touch ID sign-in and opening a page in the normal browser.",
   "windows": [
     "main"
   ],
@@ -14,6 +14,23 @@
   "permissions": [
     "core:default",
     "notification:default",
+    {
+      "identifier": "opener:allow-open-url",
+      "allow": [
+        {
+          "url": "https://*"
+        },
+        {
+          "url": "http://*"
+        },
+        {
+          "url": "mailto:*"
+        },
+        {
+          "url": "tel:*"
+        }
+      ]
+    },
     "allow-bio-available",
     "allow-bio-accounts",
     "allow-bio-stage",
