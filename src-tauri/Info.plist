@@ -4,6 +4,8 @@
 <dict>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Studio uses the microphone so you can talk to MAVIS.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Studio uses the camera for video calls.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>Studio turns what you say to MAVIS into text.</string>
 </dict>
